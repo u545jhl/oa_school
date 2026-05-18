@@ -1,0 +1,59 @@
+校园 OA 系统 - 数据库初始化说明
+================================
+
+【适用场景】
+把项目拷贝到另一台电脑、发给同学/答辩机时，对方电脑上还没有数据库数据，
+需要先执行本目录下的脚本，再启动前后端。
+
+【前提条件】
+1. 已安装 MySQL（5.7 / 8.0 均可）
+2. MySQL 服务已启动
+3. 知道 root 密码（默认脚本按 123456 配置，与后端 application.yml 一致）
+
+【Windows 操作步骤】
+1. 进入本目录 database
+2. 复制 db-config.example.bat 为 db-config.bat
+3. 用记事本打开 db-config.bat，修改 DB_PASS、MYSQL_BIN（如需要）
+4. 双击运行 init-db.bat
+5. 看到「初始化成功」后，去启动 oa-backend 和 oa-frontend
+
+【macOS / Linux 操作步骤】
+1. cd database
+2. cp db-config.example.sh db-config.sh
+3. 编辑 db-config.sh 修改密码等
+4. chmod +x init-db.sh
+5. ./init-db.sh
+
+【默认测试账号】
+  用户名: admin
+  密码:   123456
+
+【后端数据库配置位置】
+  oa-backend/src/main/resources/application.yml
+  若对方 MySQL 密码不是 123456，需同时修改：
+    - database/db-config.bat（或 .sh）
+    - application.yml 里的 spring.datasource.password
+
+【包含的初始数据】
+  - 学生、教师、课程、成绩示例数据
+  - 公告、请假示例数据
+  - 系统用户 admin / teacher001 / student001
+
+【常见问题】
+Q: 提示找不到 mysql？
+A: 把 MySQL 的 bin 目录加入环境变量 PATH，或在 db-config 里设置 MYSQL_BIN。
+
+Q: 连接失败？
+A: 检查 MySQL 是否启动；用户名密码是否正确。
+
+Q: 表已存在想重来？
+A: 可手动删除数据库 school_oa 后，再运行 init-db 脚本。
+
+【发给别人的项目建议】
+打包时请包含整个 oa-school 文件夹，尤其不要漏掉 database 目录。
+对方不需要拷贝你电脑上的 MySQL 数据目录，只需安装 MySQL 后运行脚本即可。
+
+【一键启动项目】
+1. 先完成数据库初始化（init-db.bat）
+2. 双击项目根目录的「启动项目.bat」
+3. 停止服务请运行「停止项目.bat」

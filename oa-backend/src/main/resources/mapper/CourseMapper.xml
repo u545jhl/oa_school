@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.oa.mapper.CourseMapper">
+    <select id="selectAll" resultType="com.oa.entity.Course">
+        SELECT * FROM course ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectByKeyword" resultType="com.oa.entity.Course">
+        SELECT * FROM course 
+        WHERE course_name LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="selectById" resultType="com.oa.entity.Course">
+        SELECT * FROM course WHERE id = #{id}
+    </select>
+    
+    <insert id="insert" parameterType="com.oa.entity.Course">
+        INSERT INTO course (course_name, teacher_id, teacher_name, grade, class_name, credit, schedule, classroom, status)
+        VALUES (#{courseName}, #{teacherId}, #{teacherName}, #{grade}, #{className}, #{credit}, #{schedule}, #{classroom}, #{status})
+    </insert>
+    
+    <update id="update" parameterType="com.oa.entity.Course">
+        UPDATE course 
+        SET course_name = #{courseName}, teacher_id = #{teacherId}, teacher_name = #{teacherName}, 
+            grade = #{grade}, class_name = #{className}, credit = #{credit}, 
+            schedule = #{schedule}, classroom = #{classroom}, status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteById">
+        DELETE FROM course WHERE id = #{id}
+    </delete>
+</mapper>

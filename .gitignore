@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+*.iml
+.m2/
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
+logs/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
